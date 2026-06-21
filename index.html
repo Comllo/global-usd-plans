@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global USD Plans</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg,#0f172a,#1e293b);
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 20px;
+  background: #111827;
+}
+
+h2 { color: #38bdf8; }
+
+.box {
+  background: rgba(255,255,255,0.08);
+  margin: 15px;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+ul { list-style: none; padding: 0; }
+li { padding: 5px; }
+
+.payment-box {
+  background: #111827;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.copy { background: #38bdf8; color: black; }
+.pay { background: #22c55e; color: white; }
+.tg { background: #0088cc; color: white; }
+
+address {
+  word-break: break-all;
+  color: #facc15;
+}
+
+footer {
+  padding: 15px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>GLOBAL USD PLANS</h2>
+<p>Crypto Payment System</p>
+</header>
+
+<!-- PLANS -->
+<div class="box">
+<h2>JEB GLOBAL</h2>
+<ul>
+<li>7 Days - 12.49 USDT</li>
+<li>30 Days - 24.99 USDT</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>METEOR OS GLOBAL</h2>
+<ul>
+<li>Week - $10</li>
+<li>Month - $25</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>LIOS LITE</h2>
+<ul>
+<li>$10 - 8 Days</li>
+<li>$15 - 1 Month</li>
+<li>$40 - 1 Year</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>AOS GLOBAL</h2>
+<ul>
+<li>$5 - 1 Day</li>
+<li>$12 - 10 Days</li>
+<li>$25 - 30 Days</li>
+</ul>
+</div>
+
+<!-- PAYMENT SYSTEM -->
+<div class="payment-box">
+
+<h2>PAYMENT SYSTEM</h2>
+
+<p>Binance ID: 1240961980</p>
+
+<p>Crypto Address:</p>
+<address id="crypto">
+0x2de794c8a24144b4e93373e46e3f134af3dad866
+</address>
+
+<!-- BUTTONS (ALL UNDER BINANCE SECTION) -->
+<button class="copy" onclick="copyAddress()">Copy Crypto Address</button>
+
+<button class="pay" onclick="openBinance()">Open Binance (App/PlayStore)</button>
+
+<button class="tg" onclick="openTelegram()">Open Telegram</button>
+
+</div>
+
+<footer>
+Contact: @YourTelegramUsername
+</footer>
+
+<script>
+
+function copyAddress() {
+  const text = document.getElementById("crypto").innerText.trim();
+  navigator.clipboard.writeText(text);
+  alert("Crypto address copied!");
+}
+
+/* Binance open + fallback */
+function openBinance() {
+  window.location.href = "intent://#Intent;scheme=bnc;package=com.binance.dev;end;";
+  setTimeout(() => {
+    window.location.href = "https://play.google.com/store/apps/details?id=com.binance.dev";
+  }, 1500);
+}
+
+/* Telegram open + fallback */
+function openTelegram() {
+  window.location.href = "tg://resolve?domain=YourTelegramUsername";
+  setTimeout(() => {
+    window.location.href = "https://t.me/YourTelegramUsername";
+  }, 1500);
+}
+
+</script>
+
+</body>
+</html>
